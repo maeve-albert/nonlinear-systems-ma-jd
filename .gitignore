@@ -1,0 +1,123 @@
+# ---------- IDEs & editors ----------
+# JetBrains (CLion, IntelliJ, etc.)
+.idea/
+cmake-build-*/
+*.iml
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.vcxproj.user
+x64/
+x86/
+Debug/
+Release/
+
+# VS Code
+.vscode/
+
+# Xcode
+*.xcworkspace
+xcuserdata/
+DerivedData/
+
+# Vim / Emacs / misc editors
+*.swp
+*.swo
+*~
+\#*\#
+.#*
+
+# ---------- OS files ----------
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Linux
+.directory
+.Trash-*
+
+# ---------- Build directories ----------
+build/
+out/
+bin/
+obj/
+lib/
+
+# ---------- CMake ----------
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+_deps/
+Testing/
+
+# ---------- Make / Ninja ----------
+Makefile.local
+.ninja_deps
+.ninja_log
+
+# ---------- Compiled objects & binaries ----------
+*.o
+*.obj
+*.lo
+*.slo
+*.gch
+*.pch
+
+# Libraries
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+
+# Executables
+*.exe
+*.out
+*.app
+
+# Debug symbols & profiling
+*.pdb
+*.ilk
+*.dSYM/
+*.gcda
+*.gcno
+*.gcov
+gmon.out
+callgrind.out.*
+perf.data*
+
+# Precompiled modules (C++20)
+*.ifc
+*.pcm
+
+# ---------- Dependencies / package managers ----------
+vcpkg_installed/
+conan/
+conanbuildinfo.*
+conaninfo.txt
+.conan/
+
+# ---------- Logs & temp ----------
+*.log
+*.tmp
+*.bak
+
+# ---------- Environment / secrets ----------
+.env
+.env.*
