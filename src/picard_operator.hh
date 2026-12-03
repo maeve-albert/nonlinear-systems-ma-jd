@@ -4,30 +4,18 @@
 /* -------------------------------------------------------------------------- */
 #include "abstract_fixed_point_operator.hh"
 
-/**
-  * Documentation TODO
-  */
 
 template <typename T>
 class PicardOperator: public AbstractFixedPointOperator<T>{
 
-  /* ------------------------------------------------------------------------ */
-  /* Constructors/Destructors                                                 */
-  /* ------------------------------------------------------------------------ */
-
+private:
+  T lambda; // store value for evaluate
 public:
+  PicardOperator(T lambda);
+  // constructor
 
-  //! Documentation TODO
-  PicardOperator();
 
-  /* ------------------------------------------------------------------------ */
-  /* Methods                                                                  */
-  /* ------------------------------------------------------------------------ */
-
-public:
-
-  //! Documentation TODO
-  std::vector<T> evaluate(AbstractFunction<T>& f, std::vector<T> current);
+  std::vector<T> evaluate(AbstractFunction<T>& function, std::vector<T> current) override;
 
 };
 
