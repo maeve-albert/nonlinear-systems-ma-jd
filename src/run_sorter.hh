@@ -5,6 +5,7 @@
 
 #include "abstract_function.hh"
 #include "abstract_solver.hh"
+#include <string>
 
 /**
   * Documentation TODO
