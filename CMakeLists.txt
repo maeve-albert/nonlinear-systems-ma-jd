@@ -25,8 +25,6 @@ add_executable(nonlinear_systems_ma_jd
         src/chord_operator.hh
         src/chord_solver.cc
         src/chord_solver.hh
-        src/cube_function.cc
-        src/cube_function.hh
         src/fixed_point_solver.cc
         src/fixed_point_solver.hh
         src/flat_function.cc
@@ -50,8 +48,9 @@ add_executable(nonlinear_systems_ma_jd
         src/run_sorter.hh
         src/sin_function.cc
         src/sin_function.hh
-        src/square_function.cc
-        src/square_function.hh)
+        src/power_function.cc
+        src/power_function.hh
+        )
 
 target_include_directories(nonlinear_systems_ma_jd PRIVATE ${SYMENGINE_INCLUDE_DIRS})
 target_link_libraries(nonlinear_systems_ma_jd PRIVATE ${SYMENGINE_LIBRARIES} Eigen3::Eigen)

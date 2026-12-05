@@ -21,7 +21,7 @@ class RegistryFunction{
 private:
 
   //!Documentation TODO
-  std::unordered_map<std::string, AbstractFunction<T>> map;
+  std::unordered_map<std::string, std::shared_ptr<AbstractFunction<T>>> map;
 
 };
 

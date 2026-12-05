@@ -29,7 +29,7 @@ protected:
   //!Documentation TODO
   float epsilon;
   //!Documentation TODO
-  AbstractFunction<T> function;
+  AbstractFunction<T>& function;
 
 
   /* ------------------------------------------------------------------------ */

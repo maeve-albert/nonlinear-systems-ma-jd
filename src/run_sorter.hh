@@ -20,7 +20,7 @@ class RunSorter{
 private:
 
   //!Documentation TODO
-  AbstractFunction<T> function;
+  AbstractFunction<T>& function;
   //!Documentation TODO
   AbstractSolver<T> method;
 
