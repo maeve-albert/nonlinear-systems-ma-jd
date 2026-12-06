@@ -3,7 +3,9 @@
 
 /* -------------------------------------------------------------------------- */
 #include <string>
+#include <symengine/symbol.h>
 #include <symengine/expression.h>
+#include <symengine/lambda_double.h>
 #include "abstract_function.hh"
 
 /**
@@ -18,11 +20,16 @@ class ParsedFunction: public AbstractFunction<T>{
   /* ------------------------------------------------------------------------ */
 
 private:
-
   //!Documentation TODO
-  SymEngine::Expression inputParsed;
+  SymEngine::RCP<const SymEngine::Symbol> variable;
   //!Documentation TODO
-  SymEngine::Expression jacobianParsed;
+  SymEngine::Expression function;
+  //!Documentation TODO
+  SymEngine::Expression jacobian;
+  // Evaluators are a tool, not part of the object's observable state.
+  // We make them mutable so they can change even inside const methods.
+  mutable SymEngine::LambdaRealDoubleVisitor functionEval;
+  mutable SymEngine::LambdaRealDoubleVisitor jacobianEval;
 
 
   /* ------------------------------------------------------------------------ */
@@ -32,7 +39,7 @@ private:
 public:
 
   //! Documentation TODO
-  ParsedFunction(std::string expression);
+  ParsedFunction(const std::string& functionString, const std::string& variableString);
 
   /* ------------------------------------------------------------------------ */
   /* Methods                                                                  */
@@ -41,10 +48,16 @@ public:
 public:
 
   //! Documentation TODO
-  T evalJacobian(T x) const override;
-  //! Documentation TODO
   T evalValue(T x) const override;
+  //! Documentation TODO
+  T evalJacobian(T x) const override;
 
+  //! Documentation TODO
+  SymEngine::Expression getVariable() const;
+  //! Documentation TODO
+  SymEngine::Expression getFunction() const;
+  //! Documentation TODO
+  SymEngine::Expression getJacobian() const;
 
 };
 
