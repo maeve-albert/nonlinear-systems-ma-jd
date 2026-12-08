@@ -1,4 +1,5 @@
 #include <cmath>
+#include <stdexcept>
 #include "fixed_point_solver.hh"
 
 /* -------------------------------------------------------------------------- */
@@ -9,19 +10,54 @@ FixedPointSolver<T>::FixedPointSolver(const AbstractFunction<T>& function, T ini
     initialValue(initialValue),
     stepOp(stepOp),
     maxIter(maxIter)
-{}
+{ if (maxIter < 1) {
+    throw std::invalid_argument("maxIter must be at least 1.");
+}
+}
+
 
 /* --------------------------------------------------------------------------- */
 template <typename T>
 Answer<T> FixedPointSolver<T>::solveEquation() {
     T prev = initialValue;
     T curr;
+    T prevStep = 0;
+
+    const int window = 3;
+    int increasing = 0;
+    int decreasing = 0;
+    bool reachedTol = false;
+    int numIter = 0;
+
     for (int i = 0; i < maxIter; ++i) {
+        numIter = i + 1;
+
         curr = stepOp.evaluate(this->function, prev);
-        if (std::abs(curr - prev) < this->epsilon) return Answer<T>{{curr}, {i + 1}, true};
+        const T currStep = std::abs(curr - prev);
+
+        if (i > 0) {
+            if (currStep < prevStep)      { ++decreasing; increasing = 0; }
+            else if (currStep > prevStep) { ++increasing;   decreasing = 0; }
+            else                          { decreasing = increasing = 0; }
+        }
+
+        if (currStep < this->epsilon) {
+            reachedTol = true;
+            break;
+        }
+
         prev = curr;
+        prevStep = currStep;
     }
-    return Answer<T>{{curr}, {maxIter}, false};
+
+    Status convergenceStatus = Status::Inconclusive;
+    if (decreasing >= window) {
+        convergenceStatus = Status::Converging;
+    } else if (increasing >= window) {
+        convergenceStatus = Status::Diverging;
+    }
+
+    return Answer<T>{{curr}, {numIter}, reachedTol, convergenceStatus};
 }
 
 /* --------------------------------------------------------------------------- */

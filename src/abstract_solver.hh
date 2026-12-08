@@ -2,15 +2,21 @@
 #define __ABSTRACT_SOLVER__HH__
 
 /* -------------------------------------------------------------------------- */
-
 #include <vector>
 #include "abstract_function.hh"
+
+enum class Status {
+  Converging,       // step is decreasing
+  Diverging,        // step is increasing
+  Inconclusive,     // step neither decreasing nor increasing
+};
 
 template <typename T>
 struct Answer {
   std::vector<T> roots;
   std::vector<int> numIter;
-  bool convergence;
+  bool reachedTol;              // reached step < epsilon
+  Status convergenceStatus;     // trend of the steps
 };
 
 template <typename T>
