@@ -15,7 +15,7 @@ class MidpointBisectionOperator: public BisectionOperator<T>{
 public:
   MidpointBisectionOperator(); // constructor to create operator
 
-  T evaluate(AbstractFunction<T>& function, std::tuple<T, T> currentInterval) override;
+  T evaluate(const AbstractFunction<T>& function, std::tuple<T, T> currentInterval) override;
   // T make return type = same as input type
   // equn passed by reference
   // give eval access to func already exist

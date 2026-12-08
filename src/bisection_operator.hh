@@ -10,8 +10,8 @@
 template <typename T>
 class BisectionOperator{
 public:
-  virtual T evaluate(AbstractFunction<T>& function, std::tuple<T, T> currentInterval) = 0;
-  virtual ~BisectionOperator(){}
+  virtual T evaluate(const AbstractFunction<T>& function, std::tuple<T, T> currentInterval) = 0;
+  virtual ~BisectionOperator() = default;
 };
 
 /* -------------------------------------------------------------------------- */

@@ -3,43 +3,29 @@
 
 /* -------------------------------------------------------------------------- */
 
-/**
-  * Documentation TODO
-  */
-
-
 #include <vector>
 #include "abstract_function.hh"
 
 
 template <typename T>
 struct Answer {
-  int convergence;
   std::vector<T> roots;
+  std::vector<int> numIter;
+  bool convergence;
 };
-
 
 template <typename T>
 class AbstractSolver{
-  /* ------------------------------------------------------------------------ */
-  /* Members                                                                  */
-  /* ------------------------------------------------------------------------ */
-
 protected:
-  //!Documentation TODO
+  const AbstractFunction<T>& function;
   float epsilon;
-  //!Documentation TODO
-  AbstractFunction<T>& function;
 
-
-  /* ------------------------------------------------------------------------ */
-  /* Methods                                                                  */
-  /* ------------------------------------------------------------------------ */
+  // need a constructor for bisec to compile
+  AbstractSolver(const AbstractFunction<T>& function, float epsilon = 1.0e-8);
 
 public:
-
-  //! Documentation TODO
-  virtual Answer<T> solveEquation()=0;
+  virtual ~AbstractSolver() = default;
+  virtual Answer<T> solveEquation() = 0;
 
 
 };

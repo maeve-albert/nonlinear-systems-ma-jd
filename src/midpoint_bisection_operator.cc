@@ -9,13 +9,12 @@ MidpointBisectionOperator<T>::MidpointBisectionOperator(){
 
 /* --------------------------------------------------------------------------- */
 template <typename T>
-T MidpointBisectionOperator<T>::evaluate(AbstractFunction<T>& function, std::tuple<T, T> currentInterval){
-    const auto [lower, upper] = currentInterval;
-    // auto let compiler deduce types from currentInterval, unpack tuple
-
+T MidpointBisectionOperator<T>::evaluate(const AbstractFunction<T>& function, std::tuple<T, T> currentInterval)
+{
+    T lower = std::get<0>(currentInterval);
+    T upper = std::get<1>(currentInterval);
     return ((upper + lower)/ T{2});
-    // return midp
-    // need to match constant to template
+    // c++ 14 version
 
 }
 
@@ -26,7 +25,6 @@ template class MidpointBisectionOperator<double>;
 // lets solver find right compiled func when files linked
 // tell compiler build once w T = float and once w T = double
 // tell compiler to gen specific version of a class template
-
 
 
 /* --------------------------------------------------------------------------- */

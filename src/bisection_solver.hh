@@ -19,15 +19,14 @@ class BisectionSolver: public AbstractSolver<T>{
   /* ------------------------------------------------------------------------ */
 
 private:
-
-  //!Documentation TODO
   T lowerValue;
-  //!Documentation TODO
+
   T upperValue;
-  //!Documentation TODO
+
   RootIntervalOperator<T> intervalCheck;
-  //!Documentation TODO
-  BisectionOperator<T> stepOp;
+
+  BisectionOperator<T> &stepOp;
+
 
   /* ------------------------------------------------------------------------ */
   /* Constructors/Destructors                                                 */
@@ -35,17 +34,14 @@ private:
 
 public:
 
-  //! Documentation TODO
-  BisectionSolver(AbstractFunction<T>& function, T lowerValue, T upperValue, RootIntervalOperator<T> intervalCheck, BisectionOperator<T> stepOp, float epsilon);
+  BisectionSolver(const AbstractFunction<T>& function, T lower, T upper,
+                  RootIntervalOperator<T> intervalCheck, // gets endpoints in main
+                  BisectionOperator<T> &stepOp, float epsilon);
 
-  /* ------------------------------------------------------------------------ */
-  /* Methods                                                                  */
-  /* ------------------------------------------------------------------------ */
-
-public:
-
-  //! Documentation TODO
   Answer<T> solveEquation() override;
+
+  Answer<T> loopIntervals(T L);
+  //
 
 };
 
