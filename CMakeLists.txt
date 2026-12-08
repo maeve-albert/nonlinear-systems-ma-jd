@@ -15,16 +15,14 @@ add_executable(nonlinear_systems_ma_jd
         src/abstract_function.hh
         src/abstract_solver.cc
         src/abstract_solver.hh
-        src/aitken_solver.cc
-        src/aitken_solver.hh
+        src/aitken_operator.cc
+        src/aitken_operator.hh
         src/bisection_operator.cc
         src/bisection_operator.hh
         src/bisection_solver.cc
         src/bisection_solver.hh
         src/chord_operator.cc
         src/chord_operator.hh
-        src/chord_solver.cc
-        src/chord_solver.hh
         src/fixed_point_solver.cc
         src/fixed_point_solver.hh
         src/flat_function.cc
@@ -50,7 +48,7 @@ add_executable(nonlinear_systems_ma_jd
         src/sin_function.hh
         src/power_function.cc
         src/power_function.hh
-        )
+)
 
 target_include_directories(nonlinear_systems_ma_jd PRIVATE ${SYMENGINE_INCLUDE_DIRS})
 target_link_libraries(nonlinear_systems_ma_jd PRIVATE ${SYMENGINE_LIBRARIES} Eigen3::Eigen)

@@ -2,7 +2,7 @@
 #define __RUN_SORTER__HH__
 
 /* -------------------------------------------------------------------------- */
-
+# include <string>
 #include "abstract_function.hh"
 #include "abstract_solver.hh"
 
