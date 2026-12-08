@@ -4,38 +4,19 @@
 /* -------------------------------------------------------------------------- */
 #include "abstract_function.hh"
 
-/**
-  * Documentation TODO
-  */
-
 template <typename T>
 class FlatFunction: public AbstractFunction<T>{
-  /* ------------------------------------------------------------------------ */
-  /* Members                                                                  */
-  /* ------------------------------------------------------------------------ */
 
 private:
-  //!Documentation TODO
+  // Members
   T intercept;
 
-  /* ------------------------------------------------------------------------ */
-  /* Constructors/Destructors                                                 */
-  /* ------------------------------------------------------------------------ */
-
 public:
+  // Constructors/Destructors
+  explicit FlatFunction(T interceptValue = 1); // The default function is y=1.
 
-  // The default function is y=1.
-  explicit FlatFunction(T interceptValue = 1);
-
-  /* ------------------------------------------------------------------------ */
-  /* Methods                                                                  */
-  /* ------------------------------------------------------------------------ */
-
-public:
-
-  //! Documentation TODO
+  // Methods
   T evalJacobian(T x) const override;
-  //! Documentation TODO
   T evalValue(T x) const override;
 
 };

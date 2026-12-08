@@ -22,7 +22,7 @@ private:
   //!Documentation TODO
   AbstractFunction<T>& function;
   //!Documentation TODO
-  AbstractSolver<T> method;
+  AbstractSolver<T>& method;
 
   /* ------------------------------------------------------------------------ */
   /* Constructors/Destructors                                                 */
@@ -33,7 +33,7 @@ public:
   //! Documentation TODO
   RunSorter(std::string function, std::string method);
   //! Documentation TODO
-  RunSorter(AbstractFunction<T>& function, AbstractSolver<T> method);
+  RunSorter(AbstractFunction<T>& function, AbstractSolver<T>& method);
 
 };
 

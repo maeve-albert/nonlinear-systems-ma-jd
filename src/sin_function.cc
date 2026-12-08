@@ -9,7 +9,6 @@ SinFunction<T>::SinFunction(T coefficientValue, T frequencyValue, T shiftValue, 
     intercept(interceptValue)
 {}
 
-
 /* --------------------------------------------------------------------------- */
 template <typename T>
 T SinFunction<T>::evalValue(T x) const{
@@ -21,8 +20,6 @@ template <typename T>
 T SinFunction<T>::evalJacobian(T x) const{
     return coefficient * frequency * std::cos(frequency * (x - shift));
 }
-
-
 
 /* --------------------------------------------------------------------------- */
 template class SinFunction<float>;

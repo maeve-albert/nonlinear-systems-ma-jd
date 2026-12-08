@@ -5,42 +5,22 @@
 #include "abstract_solver.hh"
 #include "abstract_fixed_point_operator.hh"
 
-/**
-  * Documentation TODO
-  */
-
 template <typename T>
 class FixedPointSolver: public AbstractSolver<T>{
 
-  /* ------------------------------------------------------------------------ */
-  /* Members                                                                  */
-  /* ------------------------------------------------------------------------ */
-
 private:
-
-  //!Documentation TODO
-  int maxIter;
-  //!Documentation TODO
+  // Members
   T initialValue;
-  //!Documentation TODO
-  AbstractFixedPointOperator<T> stepOp;
-
-  /* ------------------------------------------------------------------------ */
-  /* Constructors/Destructors                                                 */
-  /* ------------------------------------------------------------------------ */
+  AbstractFixedPointOperator<T>& stepOp;
+  int maxIter;
 
 public:
 
-  //! Documentation TODO
-  FixedPointSolver(AbstractFunction<T>& function, T initialValue, AbstractFixedPointOperator<T> stepOp, float epsilon, int maxIter);
+  // Constructors/Destructors
+  FixedPointSolver(const AbstractFunction<T>& function, T initialValue, AbstractFixedPointOperator<T>& stepOp,
+                   float epsilon = 1.0e-8, int maxIter = 500);
 
-  /* ------------------------------------------------------------------------ */
-  /* Methods                                                                  */
-  /* ------------------------------------------------------------------------ */
-
-public:
-
-  //! Documentation TODO
+  // Methods
   Answer<T> solveEquation() override;
 
 };

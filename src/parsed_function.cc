@@ -12,14 +12,11 @@ ParsedFunction<T>::ParsedFunction(const std::string& functionString, const std::
     jacobianEval.init({variable}, *jacobian.get_basic());
 }
 
-
 /* --------------------------------------------------------------------------- */
 template <typename T>
 T ParsedFunction<T>::evalValue(T x) const{
     return static_cast<T>(functionEval.call({static_cast<double>(x)}));
 }
-
-
 
 /* --------------------------------------------------------------------------- */
 template <typename T>
@@ -27,13 +24,11 @@ T ParsedFunction<T>::evalJacobian(T x) const{
     return static_cast<T>(jacobianEval.call({static_cast<double>(x)}));
 }
 
-
 /* --------------------------------------------------------------------------- */
 template <typename T>
 SymEngine::Expression ParsedFunction<T>::getVariable() const {
     return SymEngine::Expression(variable);
 }
-
 
 /* --------------------------------------------------------------------------- */
 template <typename T>
@@ -41,13 +36,11 @@ SymEngine::Expression ParsedFunction<T>::getFunction() const {
     return function;
 }
 
-
 /* --------------------------------------------------------------------------- */
 template <typename T>
 SymEngine::Expression ParsedFunction<T>::getJacobian() const {
     return jacobian;
 }
-
 
 /* --------------------------------------------------------------------------- */
 template class ParsedFunction<float>;

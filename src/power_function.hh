@@ -4,15 +4,8 @@
 /* -------------------------------------------------------------------------- */
 #include "abstract_function.hh"
 
-/**
-  * Documentation TODO
-  */
-
 template <typename T>
 class PowerFunction: public AbstractFunction<T>{
-  /* ------------------------------------------------------------------------ */
-  /* Members                                                                  */
-  /* ------------------------------------------------------------------------ */
 
 private:
   //!Documentation TODO
@@ -20,24 +13,12 @@ private:
   T exponent;
   T intercept;
 
-  /* ------------------------------------------------------------------------ */
-  /* Constructors/Destructors                                                 */
-  /* ------------------------------------------------------------------------ */
-
 public:
+  // Constructors/Destructors
+  explicit PowerFunction(T coefficientValue = 1, T exponentValue = 2, T interceptValue = 0); // The default function is y=x^2.
 
-  // The default function is y=x^2.
-  explicit PowerFunction(T coefficientValue = 1, T exponentValue = 2, T interceptValue = 0);
-
-  /* ------------------------------------------------------------------------ */
-  /* Methods                                                                  */
-  /* ------------------------------------------------------------------------ */
-
-public:
-
-  //! Documentation TODO
+  // Methods
   T evalValue(T x) const override;
-  //! Documentation TODO
   T evalJacobian(T x) const override;
 
 };

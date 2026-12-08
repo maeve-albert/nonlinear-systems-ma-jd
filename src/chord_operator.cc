@@ -1,20 +1,40 @@
 #include "chord_operator.hh"
+#include <cmath>
+#include <stdexcept>
+
 /* -------------------------------------------------------------------------- */
 template <typename T>
-ChordOperator<T>::ChordOperator(AbstractFunction<T>& function, std::vector<T> initialValue){
-
-}
-
-
+ChordOperator<T>::ChordOperator(T value) :
+    initialValue(value),
+    previousValue(value)
+{}
 
 /* --------------------------------------------------------------------------- */
 template <typename T>
-std::vector<T>  ChordOperator<T>::evaluate(AbstractFunction<T>& function, std::vector<T> current){
+T ChordOperator<T>::evaluate(const AbstractFunction<T>& function, T current)
+{
+    const T difference = current - previousValue;
+    if (difference == T{0} || !std::isfinite(difference))
+        throw std::domain_error("ChordOperator expects 2 distinct, finite guesses");
 
+    const T previousFunc = function.evalValue(previousValue);
+    const T currentFunc  = function.evalValue(current);
+    const T slope = (currentFunc - previousFunc) / difference;
+    if (slope == T{0} || !std::isfinite(slope))
+        throw std::domain_error("ChordOperator expects a nonzero, finite slope");
+
+    const T nextValue = current - currentFunc / slope;
+    if (!std::isfinite(nextValue))
+        throw std::domain_error("ChordOperator produced a non finite guess");
+
+    previousValue = current;   // remember for the next call
+    return nextValue;
 }
 
-
-
 /* --------------------------------------------------------------------------- */
+template class ChordOperator<float>;
+template class ChordOperator<double>;
+
+
 
 

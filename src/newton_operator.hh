@@ -4,30 +4,15 @@
 /* -------------------------------------------------------------------------- */
 #include "abstract_fixed_point_operator.hh"
 
-/**
-  * Documentation TODO
-  */
-
 template <typename T>
-class NewtonOperator: public AbstractFixedPointOperator<T>{
-
-  /* ------------------------------------------------------------------------ */
-  /* Constructors/Destructors                                                 */
-  /* ------------------------------------------------------------------------ */
+class NewtonOperator: public AbstractFixedPointOperator<T> {
 
 public:
-
-  //! Documentation TODO
+  // Constructors/Destructors
   NewtonOperator();
 
-  /* ------------------------------------------------------------------------ */
-  /* Methods                                                                  */
-  /* ------------------------------------------------------------------------ */
-
-public:
-
-  //! Documentation TODO
-  std::vector<T> evaluate(AbstractFunction<T>& f, std::vector<T> current);
+  // Methods
+  T evaluate(const AbstractFunction<T>& f, T current) override;
 
 };
 

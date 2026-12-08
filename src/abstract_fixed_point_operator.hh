@@ -3,24 +3,17 @@
 
 /* -------------------------------------------------------------------------- */
 
-#include <vector>
 #include "abstract_function.hh"
-
-/**
-  * Documentation TODO
-  */
 
 template <typename T>
 class AbstractFixedPointOperator{
 
-  /* ------------------------------------------------------------------------ */
-  /* Methods                                                                  */
-  /* ------------------------------------------------------------------------ */
-
 public:
+  // Constructors/Destructors
+  virtual ~AbstractFixedPointOperator() = default;
 
-  //! Documentation TODO
-  virtual std::vector<T> evaluate(AbstractFunction<T>& function, std::vector<T> current) = 0;
+  // Methods
+  virtual T evaluate(const AbstractFunction<T>& function, T current) = 0;
 
 };
 

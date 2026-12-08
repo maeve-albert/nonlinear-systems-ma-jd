@@ -4,30 +4,20 @@
 /* -------------------------------------------------------------------------- */
 #include "abstract_fixed_point_operator.hh"
 
-/**
-  * Documentation TODO
-  */
-
 template <typename T>
 class ChordOperator: public AbstractFixedPointOperator<T>{
 
-  /* ------------------------------------------------------------------------ */
-  /* Constructors/Destructors                                                 */
-  /* ------------------------------------------------------------------------ */
+private:
+  // Members
+  T initialValue;
+  T previousValue;
 
 public:
+  // Constructors/Destructors
+  ChordOperator(T value);
 
-  //! Documentation TODO
-  ChordOperator(AbstractFunction<T>& function, std::vector<T> initialValue);
-
-  /* ------------------------------------------------------------------------ */
-  /* Methods                                                                  */
-  /* ------------------------------------------------------------------------ */
-
-public:
-
-  //! Documentation TODO
-  std::vector<T> evaluate(AbstractFunction<T>& function, std::vector<T> current) override;
+  // Methods
+  T evaluate(const AbstractFunction<T>& function, T current) override;
 
 };
 

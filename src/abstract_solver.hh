@@ -3,44 +3,31 @@
 
 /* -------------------------------------------------------------------------- */
 
-/**
-  * Documentation TODO
-  */
-
-
 #include <vector>
 #include "abstract_function.hh"
 
-
 template <typename T>
 struct Answer {
-  int convergence;
   std::vector<T> roots;
+  int numIter;
+  bool convergence;
 };
-
 
 template <typename T>
 class AbstractSolver{
-  /* ------------------------------------------------------------------------ */
-  /* Members                                                                  */
-  /* ------------------------------------------------------------------------ */
 
 protected:
-  //!Documentation TODO
+  // Members
+  const AbstractFunction<T>& function;
   float epsilon;
-  //!Documentation TODO
-  AbstractFunction<T>& function;
-
-
-  /* ------------------------------------------------------------------------ */
-  /* Methods                                                                  */
-  /* ------------------------------------------------------------------------ */
 
 public:
+  // Constructors/Destructors
+  AbstractSolver(const AbstractFunction<T>& function, float epsilon = 1.0e-8);
+  virtual ~AbstractSolver() = default;
 
-  //! Documentation TODO
-  virtual Answer<T> solveEquation()=0;
-
+  // Methods
+  virtual Answer<T> solveEquation() = 0;
 
 };
 
