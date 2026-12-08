@@ -18,10 +18,10 @@ Answer<T> FixedPointSolver<T>::solveEquation() {
     T curr;
     for (int i = 0; i < maxIter; ++i) {
         curr = stepOp.evaluate(this->function, prev);
-        if (std::abs(curr - prev) < this->epsilon) return Answer<T>{{curr}, i + 1, true};
+        if (std::abs(curr - prev) < this->epsilon) return Answer<T>{{curr}, {i + 1}, true};
         prev = curr;
     }
-    return Answer<T>{{curr}, maxIter, false};
+    return Answer<T>{{curr}, {maxIter}, false};
 }
 
 /* --------------------------------------------------------------------------- */

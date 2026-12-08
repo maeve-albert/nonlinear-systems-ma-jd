@@ -9,7 +9,7 @@
 template <typename T>
 struct Answer {
   std::vector<T> roots;
-  int numIter;
+  std::vector<int> numIter;
   bool convergence;
 };
 
