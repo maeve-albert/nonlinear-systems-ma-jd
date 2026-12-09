@@ -9,12 +9,6 @@
 
 
 /* -------------------------------------------------------------------------- */
-
-// const Update update = options.update.value_or(Update::Picard);
-// const bool aitken   = options.aitken.value_or(false);
-// const int maxIter   = options.maxIter.value_or(500);
-// const T lambda      = options.lambda.value_or(T{1});
-
 template <typename T>
 RootFinder<T>::RootFinder(AbstractFunction<T>& function, const SolverOptions<T>& options) :
     function(function)
@@ -98,10 +92,13 @@ RootFinder<T>::RootFinder(AbstractFunction<T>& function, const SolverOptions<T>&
 }
 
 /* -------------------------------------------------------------------------- */
-
-
-/* -------------------------------------------------------------------------- */
-
+template <typename T>
+Answer<T> RootFinder<T>::findRoots() {
+    if (!solver) {
+        throw std::logic_error("No solver was constructed for the chosen method.");
+    }
+    return solver->solveEquation();
+}
 
 /* -------------------------------------------------------------------------- */
 template <typename T>
