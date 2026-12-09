@@ -33,6 +33,11 @@ Answer<T> FixedPointSolver<T>::solveEquation() {
         numIter = i + 1;
 
         curr = stepOp.evaluate(this->function, prev);
+        // blew up to inf/nan (i.e., diverging)
+        if (!std::isfinite(curr)) {
+            increasing = window;
+            break;
+        }
         const T currStep = std::abs(curr - prev);
 
         if (i > 0) {
@@ -57,6 +62,8 @@ Answer<T> FixedPointSolver<T>::solveEquation() {
         convergenceStatus = Status::Diverging;
     }
 
+    // root is the last finite value
+    const T root = std::isfinite(curr) ? curr : prev;
     return Answer<T>{{curr}, {numIter}, reachedTol, convergenceStatus};
 }
 

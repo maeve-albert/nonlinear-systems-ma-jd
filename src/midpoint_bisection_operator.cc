@@ -6,7 +6,7 @@ MidpointBisectionOperator<T>::MidpointBisectionOperator() {}
 
 /* --------------------------------------------------------------------------- */
 template <typename T>
-T MidpointBisectionOperator<T>::evaluate(AbstractFunction<T>& function, std::tuple<T, T> currentInterval){
+T MidpointBisectionOperator<T>::evaluate(std::tuple<T, T> currentInterval) const {
     const auto [lower, upper] = currentInterval;
     // auto let compiler deduce types from currentInterval, unpack tuple
 

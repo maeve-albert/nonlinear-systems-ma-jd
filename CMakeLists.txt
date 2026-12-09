@@ -17,8 +17,6 @@ add_executable(nonlinear_systems_ma_jd
         src/abstract_solver.hh
         src/aitken_operator.cc
         src/aitken_operator.hh
-        src/bisection_operator.cc
-        src/bisection_operator.hh
         src/bisection_solver.cc
         src/bisection_solver.hh
         src/chord_operator.cc

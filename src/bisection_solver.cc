@@ -1,23 +1,24 @@
 #include "bisection_solver.hh"
 #include <cmath>
-#include <functional>
 #include <tuple>
-#include <iostream>
 
 /* -------------------------------------------------------------------------- */
 template <typename T>
 BisectionSolver<T>::BisectionSolver(const AbstractFunction<T>& function, T lower, T upper,
-                RootIntervalOperator<T> intervalCheck,
-                MidpointBisectionOperator<T> &stepOp, float epsilon)
-                  :AbstractSolver<T>(function, epsilon), intervalCheck(intervalCheck),
-                   stepOp(stepOp), lowerValue(lower), upperValue(upper)
-{
-}
+                RootIntervalOperator<T> intervalCheck, MidpointBisectionOperator<T> &stepOp,
+                float epsilon, std::optional<T> secondDerivBound) :
+                AbstractSolver<T>(function, epsilon),
+                lowerValue(lower),
+                upperValue(upper),
+                intervalCheck(intervalCheck),
+                stepOp(stepOp),
+                secondDerivBound(secondDerivBound)
+{}
 
 // solve 1 interval and return tuple of success, root, midpoint steps
 template <typename T>
 std::tuple<bool, T, int> findRootInInterval(const AbstractFunction<T>& function,
-                                       BisectionOperator<T>& midpointOperator,
+                                       MidpointBisectionOperator<T>& midpointOperator,
                                        T lowerValue, T upperValue, T epsilon)
 {
     // require finite and ordered endpoints, tolerance check if user chooses tolerance
@@ -66,8 +67,7 @@ std::tuple<bool, T, int> findRootInInterval(const AbstractFunction<T>& function,
     {
         iterations++;
         // pass current endpoints into midpoint operator
-        T midpoint = midpointOperator.evaluate(function,
-            std::make_tuple(lowerValue,upperValue));
+        T midpoint = midpointOperator.evaluate(std::make_tuple(lowerValue, upperValue));
 
         // check if midpoint is usable, doesnt let NAN through, skip midpoint if not inside interval
         if (!(lowerValue <= midpoint && midpoint <= upperValue))
@@ -93,7 +93,7 @@ std::tuple<bool, T, int> findRootInInterval(const AbstractFunction<T>& function,
         {
             return std::make_tuple(true, midpoint, iterations);
         }
-        // if current interval = narrow enough, retunr midpoint as approx root
+        // if current interval = narrow enough, return midpoint as approx root
 
         // check if rounding made midpoint on an endpoint = no longer can shrink interval
         if (midpoint == lowerValue || midpoint == upperValue)
@@ -116,75 +116,36 @@ std::tuple<bool, T, int> findRootInInterval(const AbstractFunction<T>& function,
     }
 }
 
-// bisection solver to solve 1 interval that has 1 root
+// bisection solver
 template <typename T>
 Answer<T> BisectionSolver<T>::solveEquation()
 {
-    // return if find root in interval
-    std::tuple<bool, T, int> result = findRootInInterval<T>(AbstractSolver<T>::function,
-        stepOp, lowerValue, upperValue, AbstractSolver<T>::epsilon);
-
-    bool rootFound = std::get<0>(result);
-
-    if (rootFound)
-    {
-        T root = std::get<1>(result);
-        int iterations = std::get<2>(result);
-        // return 1 root and its matching iteration count
-        return Answer<T>{{root}, {iterations}, true};
+    // which intervals to bisect: all one-root sub-intervals if a bound on |f''| is given,
+    // otherwise just [lower, upper]
+    std::vector<std::tuple<T, T>> intervals;
+    if (secondDerivBound) {
+        intervals = intervalCheck.findRootIntervals(this->function, this->epsilon,
+                                                    *secondDerivBound, stepOp);
+    } else {
+        intervals.push_back(std::make_tuple(lowerValue, upperValue));
     }
 
-    // return empty vector when solve fails
-    return Answer<T>{{}, {}, false};
-}
-
-// use L (bound check how much slope can vary)  to bind f''x over start interval
-template <typename T>
-Answer<T> BisectionSolver<T>::loopIntervals(T L)
-{
-    // return list of endpoint pairs for solver to work on, each entry holds a lower and upper endpoint
-    std::vector<std::tuple<T, T>> rootIntervals =
-        intervalCheck.findRootIntervals(AbstractSolver<T>::function,
-            AbstractSolver<T>::epsilon, L, stepOp);
-
-    // create answer to be filled as find roots, init to no roots or counts
-    // to be changed when implement proper convergence
-    Answer<T> answer{{}, {}, false};
-
-    // visit each root in vector
-    for (int i = 0; i < rootIntervals.size(); i++)
-    {
-        // read endpoint pair @ index
-        std::tuple<T, T> interval = rootIntervals.at(i);
-        T lower = std::get<0>(interval);
-        T upper = std::get<1>(interval);
-
-        // check if root in smaller interval
-        RootIntervalOperator<T> intervalCheck(lower, upper);
-        // solver for this small interval
-        BisectionSolver<T> solver(AbstractSolver<T>::function,
-            lower, upper, intervalCheck, stepOp, AbstractSolver<T>::epsilon);
-
-        // run bisection and store result of this 1 interval
-        Answer<T> intervalAnswer = solver.solveEquation();
-        if (intervalAnswer.convergence)
-        {
-            answer.roots.push_back(intervalAnswer.roots[0]);
-            answer.convergence = true;
-            answer.numIter.push_back(intervalAnswer.numIter[0]);
+    Answer<T> answer{{}, {}, false, Status::Inconclusive};
+    for (const auto& interval : intervals) {
+        auto result = findRootInInterval<T>(this->function, stepOp,
+                                            std::get<0>(interval), std::get<1>(interval), this->epsilon);
+        if (std::get<0>(result)) {
+            answer.roots.push_back(std::get<1>(result));
+            answer.numIter.push_back(std::get<2>(result));
+            answer.reachedTol = true;
+            answer.convergenceStatus = Status::Converging;
         }
-
     }
-
-    // return roots found and iteration counts
     return answer;
-
 }
-
-
-template class BisectionSolver<float>;
-template class BisectionSolver<double>;
 
 /* --------------------------------------------------------------------------- */
+template class BisectionSolver<float>;
+template class BisectionSolver<double>;
 
 

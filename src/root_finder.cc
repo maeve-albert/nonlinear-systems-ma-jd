@@ -6,11 +6,11 @@
 #include "newton_operator.hh"
 #include "chord_operator.hh"
 #include "aitken_operator.hh"
-
+#include "bisection_solver.hh"
 
 /* -------------------------------------------------------------------------- */
 template <typename T>
-RootFinder<T>::RootFinder(AbstractFunction<T>& function, const SolverOptions<T>& options) :
+RootFinder<T>::RootFinder(const AbstractFunction<T>& function, const SolverOptions<T>& options) :
     function(function)
 {
     if (options.epsilon <= 0.0) {
@@ -24,14 +24,18 @@ RootFinder<T>::RootFinder(AbstractFunction<T>& function, const SolverOptions<T>&
         if (!(options.lowerValue < options.upperValue)) {
             throw std::invalid_argument("Bisection method needs 'lowerValue' less than 'upperValue'.");
         }
+        if (options.secondDerivBound && *options.secondDerivBound < T{0})
+            throw std::invalid_argument("'secondDerivBound' must be nonnegative.");
         // warnings
         if (options.update || options.initialValue || options.maxIter || options.aitken) {
             warnings.push_back("'update'/'initialValue'/'maxIter'/'aitken' only apply to fixed-point; ignored.");
         }
         // TODO: construct the operator and solver
-
-
-
+        rootIntervalOp = std::make_unique<RootIntervalOperator<T>>(*options.lowerValue, *options.upperValue);
+        bisectionOp = std::make_unique<MidpointBisectionOperator<T>>();
+        solver = std::make_unique<BisectionSolver<T>>(function, *options.lowerValue, *options.upperValue,
+                                                      *rootIntervalOp, *bisectionOp, options.epsilon,
+                                                      options.secondDerivBound);
     }
     // Fixed-point method checks
     else if (options.method == Method::FixedPoint) {
@@ -41,8 +45,8 @@ RootFinder<T>::RootFinder(AbstractFunction<T>& function, const SolverOptions<T>&
         if (options.maxIter && options.maxIter < 1)
             throw std::invalid_argument("Fixed-point methods need 'maxIter' at least 1.");
         // general warnings
-        if (options.lowerValue || options.upperValue) {
-            warnings.push_back("'lowerValue'/'upperValue' only apply to bisection; ignored.");
+        if (options.lowerValue || options.upperValue || options.secondDerivBound) {
+            warnings.push_back("'lowerValue'/'upperValue'/'secondDerivBound' only apply to bisection; ignored.");
         }
 
         // Picard checks

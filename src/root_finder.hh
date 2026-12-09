@@ -30,6 +30,7 @@ struct SolverOptions {
     float epsilon = 1e-8;
     // bisection options
     std::optional<T> lowerValue, upperValue;
+    std::optional<T> secondDerivBound;
     // fixed-point options
     std::optional<bool> aitken;                     // accelerate the fixed-point methods
     std::optional<int> maxIter;
@@ -51,10 +52,9 @@ private:
 
 public:
   // Constructors/Destructors
-  RootFinder(AbstractFunction<T>& function, const SolverOptions<T>& options);
+  RootFinder(const AbstractFunction<T>& function, const SolverOptions<T>& options);
   // Methods
   Answer<T> findRoots();
-  void printRoots(const Answer<T>& answer) const;
   const std::vector<std::string>& getWarnings() const;
 
 };

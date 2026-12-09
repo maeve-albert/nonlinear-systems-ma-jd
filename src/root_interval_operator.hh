@@ -4,43 +4,28 @@
 /* -------------------------------------------------------------------------- */
 
 #include <tuple>
+#include <vector>
 #include "abstract_function.hh"
-
-/**
-  * Documentation TODO
-  */
+#include "midpoint_bisection_operator.hh"
 
 template <typename T>
 class RootIntervalOperator{
 
-  /* ------------------------------------------------------------------------ */
-  /* Members                                                                  */
-  /* ------------------------------------------------------------------------ */
-
 private:
 
-  //!Documentation TODO
   T lowerValue;
-  //!Documentation TODO
   T upperValue;
 
-  /* ------------------------------------------------------------------------ */
-  /* Constructors/Destructors                                                 */
-  /* ------------------------------------------------------------------------ */
 
 public:
-
-  //! Documentation TODO
   RootIntervalOperator(T lowerValue, T upperValue);
+  std::tuple<bool, T, T> evaluate(const AbstractFunction<T>& function, T epsilon, T L);
+// changed epsilon to type T or else have to cast anyway in function
 
-  /* ------------------------------------------------------------------------ */
-  /* Methods                                                                  */
-  /* ------------------------------------------------------------------------ */
-
-public:
-
-  //! Documentation TODO
-  std::tuple<bool, T, T> evaluate(AbstractFunction<T>& function, float epsilon);
+  std::vector<std::tuple<T, T>> findRootIntervals(const AbstractFunction<T>& function,
+                                                  T epsilon, T L,
+                                                  MidpointBisectionOperator<T>& midpointOperator) const;
+  // method return pair of end points, lower,upper in a vector of all pairs it finds
 
 };
 

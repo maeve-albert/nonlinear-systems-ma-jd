@@ -2,11 +2,10 @@
 #define __MIDPOINT_BISECTION_OPERATOR__HH__
 
 /* -------------------------------------------------------------------------- */
-#include "bisection_operator.hh"
 #include <tuple>
 
 template <typename T>
-class MidpointBisectionOperator: public BisectionOperator<T>{
+class MidpointBisectionOperator {
 
   /* ------------------------------------------------------------------------ */
   /* Constructors/Destructors                                                 */
@@ -15,7 +14,7 @@ class MidpointBisectionOperator: public BisectionOperator<T>{
 public:
   MidpointBisectionOperator(); // constructor to create operator
 
-  T evaluate(AbstractFunction<T>& function, std::tuple<T, T> currentInterval) override;
+  T evaluate(std::tuple<T, T> currentInterval) const;
   // T make return type = same as input type
   // equn passed by reference
   // give eval access to func already exist
