@@ -8,12 +8,10 @@
 template <typename T>
 BisectionSolver<T>::BisectionSolver(const AbstractFunction<T>& function, T lower, T upper,
                 RootIntervalOperator<T> intervalCheck,
-                BisectionOperator<T> &stepOp, float epsilon)
+                MidpointBisectionOperator<T> &stepOp, float epsilon)
                   :AbstractSolver<T>(function, epsilon), intervalCheck(intervalCheck),
-                   stepOp(stepOp)
+                   stepOp(stepOp), lowerValue(lower), upperValue(upper)
 {
-    lowerValue = lower;
-    upperValue = upper;
 }
 
 // solve 1 interval and return tuple of success, root, midpoint steps

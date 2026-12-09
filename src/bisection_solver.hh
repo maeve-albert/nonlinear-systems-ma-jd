@@ -4,7 +4,7 @@
 /* -------------------------------------------------------------------------- */
 #include "abstract_solver.hh"
 #include "root_interval_operator.hh"
-#include "bisection_operator.hh"
+#include "midpoint_bisection_operator.hh"
 
 /**
   * Documentation TODO
@@ -25,7 +25,7 @@ private:
 
   RootIntervalOperator<T> intervalCheck;
 
-  BisectionOperator<T> &stepOp;
+  MidpointBisectionOperator<T> &stepOp;
 
 
   /* ------------------------------------------------------------------------ */
@@ -36,7 +36,7 @@ public:
 
   BisectionSolver(const AbstractFunction<T>& function, T lower, T upper,
                   RootIntervalOperator<T> intervalCheck, // gets endpoints in main
-                  BisectionOperator<T> &stepOp, float epsilon);
+                  MidpointBisectionOperator<T> &stepOp, float epsilon);
 
   Answer<T> solveEquation() override;
 
