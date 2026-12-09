@@ -28,10 +28,8 @@ std::tuple<bool, T, int> findRootInInterval(const AbstractFunction<T>& function,
         return std::make_tuple(false, T{0}, 0);
     }
 
-    // width of start interval
-    T initialInterval = upperValue - lowerValue;
-    // stop once width drops below 1/1000 of OG width
-    const T xMargin = initialInterval/ T{1000};
+
+    const T xMargin = epsilon;
     T fLower = function.evalValue(lowerValue);
     T fUpper = function.evalValue(upperValue);
 
