@@ -9,7 +9,7 @@ class ChordOperator: public AbstractFixedPointOperator<T>{
 
 private:
   // Members
-  T initialValue;
+  T initialPreviousValue;
   T previousValue;
 
 public:

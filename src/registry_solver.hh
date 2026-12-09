@@ -4,14 +4,14 @@
 /* -------------------------------------------------------------------------- */
 #include <string>
 #include <unordered_map>
-#include "abstract_solver.hh"
+#include "root_finder.hh"
 
 template <typename T>
 class RegistrySolver{
 
 private:
   // Members
-  std::unordered_map<std::string, AbstractSolver<T>&> map;
+  std::unordered_map<std::string, SolverOptions<T>> map;
 
 };
 

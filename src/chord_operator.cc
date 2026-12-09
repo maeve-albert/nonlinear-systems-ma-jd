@@ -5,7 +5,7 @@
 /* -------------------------------------------------------------------------- */
 template <typename T>
 ChordOperator<T>::ChordOperator(T value) :
-    initialValue(value),
+    initialPreviousValue(value),
     previousValue(value)
 {}
 
