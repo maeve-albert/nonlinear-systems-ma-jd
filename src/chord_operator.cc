@@ -13,12 +13,15 @@ ChordOperator<T>::ChordOperator(T value) :
 template <typename T>
 T ChordOperator<T>::evaluate(const AbstractFunction<T>& function, T current)
 {
+    const T currentFunc = function.evalValue(current);
+    if (currentFunc == T{0}) return current;   // already on a root
+
     const T difference = current - previousValue;
     if (difference == T{0} || !std::isfinite(difference))
         throw std::domain_error("ChordOperator expects 2 distinct, finite guesses");
 
     const T previousFunc = function.evalValue(previousValue);
-    const T currentFunc  = function.evalValue(current);
+
     const T slope = (currentFunc - previousFunc) / difference;
     if (slope == T{0} || !std::isfinite(slope))
         throw std::domain_error("ChordOperator expects a nonzero, finite slope");

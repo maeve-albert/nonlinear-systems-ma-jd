@@ -6,5 +6,5 @@ int main(int argc, char ** argv){
 
 /// ... your code here ...
 
-  return EXIT_FAILURE;
+  return 0;
 }

@@ -10,6 +10,9 @@ NewtonOperator<T>::NewtonOperator() {}
 template <typename T>
 T NewtonOperator<T>::evaluate(const AbstractFunction<T>& function, T current)
 {
+    const T value = function.evalValue(current);
+    if (value == T{0}) return current;   // already on a root
+
     const T derivative = function.evalJacobian(current); // evalJacobian will return a number of type T
     if (derivative == T{0} || !std::isfinite(derivative))
     {
