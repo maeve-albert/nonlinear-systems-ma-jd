@@ -42,8 +42,8 @@ add_executable(nonlinear_systems_ma_jd
         src/registry_solver.hh
         src/root_interval_operator.cc
         src/root_interval_operator.hh
-        src/run_sorter.cc
-        src/run_sorter.hh
+        src/root_finder.cc
+        src/root_finder.hh
         src/sin_function.cc
         src/sin_function.hh
         src/power_function.cc
