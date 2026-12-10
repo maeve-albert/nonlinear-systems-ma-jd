@@ -173,7 +173,7 @@ user through the command line.
 flowchart TD
     A[user input] --> B[RegistryFunction]
     A --> C[RegistrySolver]
-    A --> E[Solver parameters]
+    A --> D[Solver parameters]
     B --> E[AbstractFunction]
     C --> F[SolverOptions]
     D --> F
