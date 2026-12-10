@@ -121,3 +121,6 @@ conaninfo.txt
 # ---------- Environment / secrets ----------
 .env
 .env.*
+
+# Doxygen output
+html/

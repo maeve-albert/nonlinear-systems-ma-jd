@@ -25,24 +25,6 @@ T ParsedFunction<T>::evalJacobian(T x) const{
 }
 
 /* --------------------------------------------------------------------------- */
-template <typename T>
-SymEngine::Expression ParsedFunction<T>::getVariable() const {
-    return SymEngine::Expression(variable);
-}
-
-/* --------------------------------------------------------------------------- */
-template <typename T>
-SymEngine::Expression ParsedFunction<T>::getFunction() const {
-    return function;
-}
-
-/* --------------------------------------------------------------------------- */
-template <typename T>
-SymEngine::Expression ParsedFunction<T>::getJacobian() const {
-    return jacobian;
-}
-
-/* --------------------------------------------------------------------------- */
 template class ParsedFunction<float>;
 template class ParsedFunction<double>;
 

@@ -7,7 +7,7 @@ AbstractSolver<T>::AbstractSolver(const AbstractFunction<T>& function, float eps
     function(function),
     epsilon(epsilon)
 { if (epsilon <= 0) {
-    throw std::invalid_argument("epsilon must be positive.");
+    throw std::invalid_argument("'epsilon' must be positive.");
 }}
 
 /* -------------------------------------------------------------------------- */

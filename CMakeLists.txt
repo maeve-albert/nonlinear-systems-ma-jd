@@ -5,7 +5,6 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(SymEngine REQUIRED)
-find_package(Eigen3 REQUIRED NO_MODULE)
 find_package(CxxTest REQUIRED)
 
 # Sources shared by the main program and the tests (everything except main.cc)
@@ -34,7 +33,7 @@ set(CORE_SOURCES
 add_executable(nonlinear_systems_ma_jd src/main.cc ${CORE_SOURCES})
 target_include_directories(nonlinear_systems_ma_jd PRIVATE
         ${CMAKE_SOURCE_DIR}/src ${SYMENGINE_INCLUDE_DIRS} ${CXXTEST_INCLUDE_DIR})
-target_link_libraries(nonlinear_systems_ma_jd PRIVATE ${SYMENGINE_LIBRARIES} Eigen3::Eigen)
+target_link_libraries(nonlinear_systems_ma_jd PRIVATE ${SYMENGINE_LIBRARIES})
 
 # CxxTest runner, generated from the suite headers
 find_program(CXXTESTGEN cxxtestgen HINTS /opt/homebrew/bin REQUIRED)
@@ -58,7 +57,7 @@ target_include_directories(nonlinear_systems_tests PRIVATE
         ${CMAKE_SOURCE_DIR}/tests
         ${SYMENGINE_INCLUDE_DIRS}
         ${CXXTEST_INCLUDE_DIR})
-target_link_libraries(nonlinear_systems_tests PRIVATE ${SYMENGINE_LIBRARIES} Eigen3::Eigen)
+target_link_libraries(nonlinear_systems_tests PRIVATE ${SYMENGINE_LIBRARIES})
 
 enable_testing()
 add_test(NAME nonlinear_systems_tests COMMAND nonlinear_systems_tests)

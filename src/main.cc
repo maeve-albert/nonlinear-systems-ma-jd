@@ -1,15 +1,25 @@
-#include <cstdio>
-#include <cstdlib>
+/**
+ * @file main.cc
+ * @brief Interactive command-line program for finding roots of a scalar function.
+ *
+ * The program asks for a function, its variable, a method and the method's parameters.
+ * It then builds a RootFinder, prints any warnings, runs the solver and
+ * prints the roots, the iteration counts and the convergence status.
+ */
+
 #include <iostream>
 #include <stdexcept>
 #include <vector>
 #include <string>
 #include <memory>
-
 #include "registry_solver.hh"
 #include "registry_function.hh"
 #include "root_finder.hh"
 
+/**
+ * @brief Read the user's choices from standard input, solve, and print the result.
+ * @return EXIT_SUCCESS on success, 1 if the input is invalid or the solver throws.
+ */
 int main(){
 
   try
@@ -20,8 +30,9 @@ int main(){
 
     SolverOptions<double> options;
 
-    std::cout << "Please enter a function and the variable name: ";
-    std::cin >> function;
+    std::cout << "Please enter a function: ";
+    std::getline(std::cin, function);          // reads the whole line, spaces included
+    std::cout << "Please enter the variable: ";
     std::cin >> variable;
 
     RegistryFunction<double> functionRegistry(function, variable);

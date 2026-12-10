@@ -72,5 +72,6 @@ std::optional<Update> RegistrySolver<T>::getUpdate()
     throw std::invalid_argument("Invalid solver method");
 }
 
+/* --------------------------------------------------------------------------- */
 template class RegistrySolver<float>;
 template class RegistrySolver<double>;

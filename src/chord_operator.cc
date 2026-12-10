@@ -35,6 +35,12 @@ T ChordOperator<T>::evaluate(const AbstractFunction<T>& function, T current)
 }
 
 /* --------------------------------------------------------------------------- */
+template <typename T>
+void ChordOperator<T>::reset() {
+    previousValue = initialPreviousValue;
+}
+
+/* --------------------------------------------------------------------------- */
 template class ChordOperator<float>;
 template class ChordOperator<double>;
 

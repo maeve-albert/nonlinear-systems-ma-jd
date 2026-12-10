@@ -105,8 +105,8 @@ public:
         PowerFunction<double> f(1.0, 2.0, -2.0);
         SolverOptions<double> newton;
         newton.method = Method::FixedPoint;
+        newton.update = Update::Newton;
         newton.initialValue = 2.0;
-        newton.lambda = 0.2;
         SolverOptions<double> aitken = newton;
         aitken.aitken = true;
 
@@ -119,8 +119,9 @@ public:
         PowerFunction<double> f(1.0, 2.0, -2.0);
         SolverOptions<double> chord;
         chord.method = Method::FixedPoint;
+        chord.update = Update::Chord;
         chord.initialValue = 2.0;
-        chord.lambda = 0.2;
+        chord.previousValue = 1.5;
         SolverOptions<double> aitken = chord;
         aitken.aitken = true;
 

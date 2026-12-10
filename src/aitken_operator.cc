@@ -26,6 +26,12 @@ T AitkenOperator<T>::evaluate(const AbstractFunction<T>& function, T current) {
 }
 
 /* --------------------------------------------------------------------------- */
+template <typename T>
+void AitkenOperator<T>::reset() {
+    baseOp.reset();
+}
+
+/* --------------------------------------------------------------------------- */
 template class AitkenOperator<float>;
 template class AitkenOperator<double>;
 

@@ -4,6 +4,16 @@
 /* -------------------------------------------------------------------------- */
 #include <tuple>
 
+/**
+ * @file midpoint_bisection_operator.hh
+ * @brief Midpoint rule used by the bisection method.
+ */
+
+/**
+ * @brief Computes the midpoint (a + b) / 2 of an interval [a, b].
+ *
+ * @tparam T Floating-point type, float or double.
+ */
 template <typename T>
 class MidpointBisectionOperator {
 
@@ -12,18 +22,15 @@ class MidpointBisectionOperator {
   /* ------------------------------------------------------------------------ */
 
 public:
-  MidpointBisectionOperator(); // constructor to create operator
+  /// Create the operator.
+  MidpointBisectionOperator();
 
+  /**
+   * @brief Midpoint of an interval.
+   * @param currentInterval Tuple (lower, upper) of the interval end points.
+   * @return (lower + upper) / 2.
+   */
   T evaluate(std::tuple<T, T> currentInterval) const;
-  // T make return type = same as input type
-  // equn passed by reference
-  // give eval access to func already exist
-  // equn type = AbstractFunction<T>
-  // input tuple of 2 T, T has to be same type here
-  // pass in end points
-  // first val = lower end p
-  // return 1 midpoint from 2 point interval
-  // override
 };
 
 /* -------------------------------------------------------------------------- */

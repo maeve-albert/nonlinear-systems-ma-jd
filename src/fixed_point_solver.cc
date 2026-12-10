@@ -19,6 +19,8 @@ FixedPointSolver<T>::FixedPointSolver(const AbstractFunction<T>& function, T ini
 /* --------------------------------------------------------------------------- */
 template <typename T>
 Answer<T> FixedPointSolver<T>::solveEquation() {
+    stepOp.reset();
+
     T prev = initialValue;
     T curr;
     T prevStep = 0;
