@@ -14,93 +14,90 @@ The implementation uses an object-oriented approach with the use of abstract
 classes, inheritance and templates to encourage the reuse of code and 
 easier expansion for further numerical methods.
 
+## Class architecture
+
+The code has three independent hierarchies. Each one is templated on the scalar type `T` (instantiated for `float` and `double`). A central `RootFinder` wires them together from a `SolverOptions` struct.
+
+| Role | Abstract base | Concrete classes |
+|---|---|---|
+| Function to solve | `AbstractFunction<T>` (`evalValue`, `evalJacobian`) | `ParsedFunction` (SymEngine, user input), `PowerFunction`, `SinFunction`, `FlatFunction` |
+| Solver | `AbstractSolver<T>` (`solveEquation()` returns `Answer<T>`) | `BisectionSolver`, `FixedPointSolver` |
+| Fixed-point update x_{k+1} = g(x_k) | `AbstractFixedPointOperator<T>` (`evaluate`, `reset`) | `PicardOperator`, `NewtonOperator`, `ChordOperator`, `AitkenOperator` (wraps another operator) |
+| Bisection helpers | | `RootIntervalOperator` (sign-change check), `MidpointBisectionOperator` |
+
+User strings are mapped to objects by two registries. `RegistryFunction` turns the input expression into a `ParsedFunction`. `RegistrySolver` turns a method name into a `Method` and an `Update`.
+
+**Design choices**
+- Newton, Chord and Picard are *not* separate solvers. They are update operators plugged into a single `FixedPointSolver`, so the iteration loop, the stopping criteria and the convergence status are written once.
+- Aitken acceleration wraps any operator, so it works with every fixed-point method.
+- Every solver returns the same `Answer<T>` struct, so `main` can display results without worrying about which method ran.
+- Solvers only see `AbstractFunction<T>`, so they work with parsed or hard-coded functions. 
+
+**How to extend**
+- *New fixed-point method*: subclass `AbstractFixedPointOperator<T>`, implement `evaluate`, add one entry to `updateMap` in `RegistrySolver`, and add a case in `RootFinder`.
+- *New solver family*: subclass `AbstractSolver<T>`, implement `solveEquation()` returning `Answer<T>`, and register it in `RegistrySolver` and `RootFinder`.
+- *New function type*: subclass `AbstractFunction<T>` and implement `evalValue` and `evalJacobian`.
+- *Systems of equations*: `evalJacobian` is already named for the multidimensional case. Instantiating the templates with a vector type like Eigen should work.
+
 ## Implemented Solvers
 - Bisection method
-- Fixed-point method
-- Fixed point with aitken acceleration
-- Newton method
-- Chord method
+- Fixed-point methods (Picard, Newton, and Chord)
+- Aitken acceleration on any fixed-point method
 
 ## Required Parameters and Operations of the Solvers
-- Bisection:
-User prompt:
-- `bisection`
-An iterative method that repeatedly splits a provided interval in half
-to approximate a root.
-Necessary parameters from the user: 
-The upper and lower points of an interval the user wants to search for 
-a root in.
-A tolerance called epsilon to define the acceptable margin of error 
-when approximating a root. It is also used to determine when the 
-solver should stop iterating, either when the answer is sufficiently 
-close to 0 or the interval is sufficiently small.
-Optional parameters:
-A constraint L to define the maximum distance of the second derivative
-from 0 within the interval.
-This is required in order to find more than one root in the interval.
+Every method first asks for the function, its variable, the method name and
+a tolerance **epsilon**. Epsilon is the acceptable margin of error, and it is
+also used in the stopping criteria. The remaining prompts depend on the method.
 
-- Fixed-point:
-The base iterative solver use by the Newton and Chord methods.
+### Bisection
+Method name: `bisection`
+
+An iterative method that repeatedly splits an interval in half to approximate a root.
+
+Prompts, in order:
+1. Lower and upper bounds of the interval to search (`lower upper`).
+2. Whether to search for multiple roots (`1` = yes, `0` = no).
+3. Only if `1`: the bound **L** on the magnitude of the second derivative inside the interval. L is needed to find more than one root.
+
+The solver stops when |f(x)| or the interval width falls below epsilon.
+
+### Fixed-point (Picard)
+Method names: `fixedpoint` or `picard`
+
+The base iterative solver. Newton and Chord reuse it with a different update operator.
 It approximates the root by repeatedly updating a starting guess.
-User prompt:
-`fixedpoint`
-`picard`
-Necessary parameters from the user:
-A starting guess for the root, the closer it is to the real means less
-iterations.
-A tolerance called epsilon to define the acceptable margin of error 
-when approximating a root.
-The maximum number of iterations the solver is allowed to perform.
-A constraint lambda to control the size of the step taken between 
-successive approximations.
-Optional parameters:
-Aitken acceleration to improve the rate of convergence.
 
-- Newton:
-An iterative method that uses the value and derivative of the function 
-at the current approximation to calculate the next, more accurate 
-approximation of the root.
-User prompt:
-- `newton`
-Necessary parameters from users:
-A starting guess for the root, the closer it is to the real means less
-iterations.
-A tolerance called epsilon to define the acceptable margin of error
-when approximating a root.
-The maximum number of iterations the solver is allowed to perform.
-A constraint lambda to control the size of the step taken between
-successive approximations.
-Optional parameters:
-Aitken acceleration to improve the rate of convergence.
+Prompts, in order:
+1. An initial guess. A closer guess needs fewer iterations.
+2. The maximum number of iterations.
+3. **lambda**, the relaxation factor that controls the step size between successive approximations. Only Picard / fixed-point asks for it.
+4. Aitken acceleration (`1` = yes, `0` = no).
 
-- Chord:
-An iterative method that approximates the root in a similar manner to 
-the newton but uses the slope of two successive guesses instead of
-calculating the derivative of the function
-User prompt:
-- `chord`
-Necessary parameters from users:
-A starting guess for the root, the closer it is to the real means less
-iterations.
-A second starting guess that is not the same as the first.
-A tolerance called epsilon to define the acceptable margin of error
-when approximating a root.
-The maximum number of iterations the solver is allowed to perform.
-A constraint lambda to control the size of the step taken between
-successive approximations.
-Optional parameters:
-Aitken acceleration to improve the rate of convergence.
+### Newton
+Method name: `newton`
 
-- Aitken:
-An acceleration operation on the fixed point, 
-It can be applied to the fixed point method to accelerate the convergence 
-of the iterations.
-It uses three successive approximations od the root to calculate an
-improved approximation.
-There are no necessary or additional paraemters from the user. 
-User prompt:
-- `1` to enable.
-- `0` to disable
+Uses the value and derivative of the function at the current approximation to compute the next one.
+
+Prompts, in order:
+1. An initial guess.
+2. The maximum number of iterations.
+3. Aitken acceleration (`1` = yes, `0` = no).
+
+### Chord
+Method name: `chord`
+
+Like Newton, but it replaces the derivative with the slope through two successive approximations.
+
+Prompts, in order:
+1. An initial guess.
+2. The maximum number of iterations.
+3. A second guess, which must differ from the first.
+4. Aitken acceleration (`1` = yes, `0` = no).
+
+### Aitken acceleration
+Not a method on its own. It is an option of every fixed-point method (Picard, Newton, Chord).
+It uses three successive approximations to extrapolate an improved one, which speeds up convergence.
+It needs no extra parameters. Answer `1` to enable it or `0` to disable it.
 
 ## Project Execution (flow)
 1. **Function input:** 
@@ -164,7 +161,7 @@ The structure of `Answer` is
     - The convergence status.
 
 10. **Displaying the results:**
-Every member of the `Ansewr` struct is extracted and displayed ot the 
+Every member of the `Answer` struct is extracted and displayed ot the 
 user through the command line.
 
 ### Execution Flow Diagram
@@ -198,7 +195,7 @@ To build and compile the program from the root directory:
 ```bash
 mkdir -p build
 cd build
-cmake..
+cmake ..
 make
 ```
 
@@ -215,7 +212,8 @@ its variable and the root finding method they would like to use.
 For example:
 
 ```text
-Please enter a function and variable name: x^2-4 x
+Please enter a function: x^2-4
+Please enter the variable: x
 Please enter a root finding method: newton
 Please enter an epsilon value: 1e-6
 Please enter an initial guess: 3
@@ -232,7 +230,6 @@ Status: Converging
 - C++17 compatible compiler
 - CMake 4.3 or later
 - Symengine library
-- Eigen3 library
 - CxxTest library
 
 ## Tests

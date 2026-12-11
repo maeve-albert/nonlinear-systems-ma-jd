@@ -10,12 +10,14 @@ PowerFunction<T>::PowerFunction(T coefficientValue, T exponentValue, T intercept
 {}
 
 /* --------------------------------------------------------------------------- */
+// f(x) = a * x^n + cs
 template <typename T>
 T PowerFunction<T>::evalValue(T x) const{
     return coefficient * std::pow(x, exponent) + intercept;
 }
 
 /* -------------------------------------------------------------------------- */
+// f'(x) = a * n * x^(n-1)
 template <typename T>
 T PowerFunction<T>::evalJacobian(T x) const{
     return coefficient * exponent * std::pow(x, exponent - 1);

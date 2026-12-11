@@ -3,19 +3,26 @@
 #include <tuple>
 
 /* -------------------------------------------------------------------------- */
+// constructor
 template <typename T>
 BisectionSolver<T>::BisectionSolver(const AbstractFunction<T>& function, T lower, T upper,
                 RootIntervalOperator<T> intervalCheck, MidpointBisectionOperator<T> &stepOp,
                 float epsilon, std::optional<T> secondDerivBound) :
-                AbstractSolver<T>(function, epsilon),
+                AbstractSolver<T>(function, epsilon), // abstract solver must set function & epsilon
                 lowerValue(lower),
                 upperValue(upper),
                 intervalCheck(intervalCheck),
                 stepOp(stepOp),
                 secondDerivBound(secondDerivBound)
-{}
+{ if (!(lower < upper)) {
+        // don't let the user construct a solver with invalid input argument
+        throw std::invalid_argument("'lowerValue' must be less than 'upperValue'.");
+    }
+}
 
-// solve 1 interval and return tuple of success, root, midpoint steps
+/* -------------------------------------------------------------------------- */
+// helper
+// this function solves 1 interval and returns a tuple of (success, root, midpoint steps)
 template <typename T>
 std::tuple<bool, T, int> findRootInInterval(const AbstractFunction<T>& function,
                                        MidpointBisectionOperator<T>& midpointOperator,
@@ -114,6 +121,7 @@ std::tuple<bool, T, int> findRootInInterval(const AbstractFunction<T>& function,
     }
 }
 
+/* -------------------------------------------------------------------------- */
 // bisection solver
 template <typename T>
 Answer<T> BisectionSolver<T>::solveEquation()

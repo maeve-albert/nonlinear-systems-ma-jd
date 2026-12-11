@@ -42,6 +42,7 @@ public:
    * @param stepOp           Operator that computes midpoints.
    * @param epsilon          Tolerance on |f(x)| and on the interval width.
    * @param secondDerivBound Optional bound on |f''| to search for multiple roots.
+   * @throws std::invalid_argument If lowerValue >= upperValue.
    */
   BisectionSolver(const AbstractFunction<T>& function, T lower, T upper,
                   RootIntervalOperator<T> intervalCheck,

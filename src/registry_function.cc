@@ -1,13 +1,12 @@
 #include "registry_function.hh"
 #include <cctype>
 #include <string>
-
 #include "flat_function.hh"
 #include "power_function.hh"
 #include "sin_function.hh"
 #include "parsed_function.hh"
-/* -------------------------------------------------------------------------- */
 
+/* -------------------------------------------------------------------------- */
 // convert every char in string to a lower case to match name
 template <typename T>
 std::string RegistryFunction<T>::convertToLowerCase(std::string function)

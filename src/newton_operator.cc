@@ -3,10 +3,12 @@
 #include "newton_operator.hh"
 
 /* -------------------------------------------------------------------------- */
+// constructor
 template <typename T>
 NewtonOperator<T>::NewtonOperator() {}
 
 /* --------------------------------------------------------------------------- */
+// override evaluate
 template <typename T>
 T NewtonOperator<T>::evaluate(const AbstractFunction<T>& function, T current)
 {

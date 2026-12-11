@@ -3,6 +3,7 @@
 #include <tuple>
 
 /* -------------------------------------------------------------------------- */
+// constructor
 template <typename T>
 RootIntervalOperator<T>::RootIntervalOperator(T lowerValue, T upperValue)
     : lowerValue(lowerValue), upperValue(upperValue)
@@ -13,6 +14,7 @@ RootIntervalOperator<T>::RootIntervalOperator(T lowerValue, T upperValue)
 
 
 /* --------------------------------------------------------------------------- */
+// override evaluate
 // L = bound on how large f''x can get anywhere in the interval, supplied by caller
 template <typename T>
 std::tuple<bool, T, T> RootIntervalOperator<T>::evaluate(const AbstractFunction<T>& function, T epsilon, T L)
@@ -68,6 +70,7 @@ std::tuple<bool, T, T> RootIntervalOperator<T>::evaluate(const AbstractFunction<
     return std::make_tuple(oneSidedDeriv, lowerValue, upperValue);
 }
 
+/* --------------------------------------------------------------------------- */
 // find intervals that each contain 1 root within allowed num of splits
 // exact root found = stored as pair of equal endpoints
 template <typename T>
@@ -152,17 +155,11 @@ std::vector<std::tuple<T, T>> RootIntervalOperator<T>::findRootIntervals(const A
 
     return rootIntervals;
     // return saved intervals
-
-
 }
 
-
-
+/* --------------------------------------------------------------------------- */
 template class RootIntervalOperator<float>;
 template class RootIntervalOperator<double>;
 
-
-
-/* --------------------------------------------------------------------------- */
 
 

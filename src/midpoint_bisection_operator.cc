@@ -1,10 +1,12 @@
 #include "midpoint_bisection_operator.hh"
 
 /* -------------------------------------------------------------------------- */
+// constructor
 template <typename T>
 MidpointBisectionOperator<T>::MidpointBisectionOperator() {}
 
 /* --------------------------------------------------------------------------- */
+// override evaluate 
 template <typename T>
 T MidpointBisectionOperator<T>::evaluate(std::tuple<T, T> currentInterval) const {
     const auto [lower, upper] = currentInterval;

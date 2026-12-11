@@ -7,12 +7,14 @@ FlatFunction<T>::FlatFunction(T interceptValue) :
 {}
 
 /* --------------------------------------------------------------------------- */
+// f(x) = c
 template <typename T>
 T FlatFunction<T>::evalValue(T x) const{
     return intercept;
 }
 
 /* -------------------------------------------------------------------------- */
+// f'(x) = 0
 template <typename T>
 T FlatFunction<T>::evalJacobian(T x) const{
     return 0;

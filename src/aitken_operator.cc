@@ -3,12 +3,14 @@
 #include <stdexcept>
 
 /* -------------------------------------------------------------------------- */
+// constructor
 template <typename T>
 AitkenOperator<T>::AitkenOperator(AbstractFixedPointOperator<T>& baseOp) :
     baseOp(baseOp)
 {}
 
 /* --------------------------------------------------------------------------- */
+// override the evaluate method
 template <typename T>
 T AitkenOperator<T>::evaluate(const AbstractFunction<T>& function, T current) {
     // acceleration step
@@ -26,6 +28,7 @@ T AitkenOperator<T>::evaluate(const AbstractFunction<T>& function, T current) {
 }
 
 /* --------------------------------------------------------------------------- */
+// needed when used with chord operator
 template <typename T>
 void AitkenOperator<T>::reset() {
     baseOp.reset();
