@@ -226,6 +226,15 @@ Status: Converging
 
 ```
 
+## Documentation
+Inline documentation uses Doxygen. Generate it from the root directory:
+
+```bash
+doxygen Doxyfile
+```
+
+Then open `html/index.html`.
+
 ## Dependencies for compilation and testing
 - C++17 compatible compiler
 - CMake 4.3 or later
