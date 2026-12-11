@@ -244,18 +244,11 @@ Then open `html/index.html`.
 ## Tests
 The library CxxTest is used to validate the implementations of the solvers.
 
-To list the registered CTest tests, run this command from the root 
-directory:
-
-```bash
-ctest -N
-```
-
 To execute the tests after compilation, run this command from the 
-root directory:
+build directory:
 
 ```bash
-ctest --ouput-on-failure
+ctest --output-on-failure 
 ```
 
 ## Limitations and future prospects
